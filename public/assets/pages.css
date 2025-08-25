@@ -1,0 +1,53 @@
+/* About Section Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-media {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-photo {
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 2px solid var(--border);
+}
+
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.about-gallery img {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  transition: transform .3s ease;
+}
+
+.about-gallery img:hover {
+  transform: scale(1.05);
+}
+
+.about-content .lead {
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.card-actions {
+  justify-content: flex-end;
+  margin-top: 5rem;
+}
+/* Responsive */
+@media (max-width: 880px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Wireframe - Visual Layout</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        :root {
+            --bg: #0b0c10;
+            --bg-alt: #111319;
+            --text: #e5e7eb;
+            --muted: #a1a1aa;
+            --accent: #60a5fa;
+            --card: #161920;
+            --border: #222632;
+            --shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+            color: var(--text);
+            background: radial-gradient(1200px 800px at 10% 10%, #0f1220 0%, var(--bg) 50%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--bg-alt);
+            color: var(--text);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .header p {
+            opacity: 0.9;
+            color: var(--muted);
+        }
+
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            padding: 30px;
+        }
+
+        .page-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .page-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .page-header {
+            background: var(--accent);
+            color: #0b1220;
+            padding: 16px;
+            border-radius: 12px 12px 0 0;
+            margin: -24px -24px 24px -24px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .component {
+            background: rgba(15, 18, 32, 0.5);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .component::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            margin: 4px;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 4px;
+            transition: transform 0.06s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #0b1220;
+            border-color: transparent;
+        }
+
+        .btn.ghost {
+            background: transparent;
+        }
+
+        .btn.small {
+            padding: 8px 12px;
+            font-size: 0.92rem;
+        }
+
+        .form-row {
+            margin: 12px 0;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #0f1220;
+            color: var(--text);
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin: 0 5px;
+            border: 1px solid var(--border);
+        }
+
+        .swatch-primary { background: var(--accent); }
+        .swatch-secondary { background: var(--bg-alt); }
+        .swatch-accent { background: #e74c3c; }
+        .swatch-light { background: var(--muted); }
+
+        .legend {
+            background: var(--bg-alt);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 24px;
+            border-left: 4px solid var(--accent);
+            color: var(--muted);
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .placeholder {
+            aspect-ratio: 4/3;
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            background: conic-gradient(from 180deg at 50% 50%, #10131a, #0d1017);
+        }
+
+        /* Navigation Styles */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background: rgba(11,12,16, .6);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .site-header .container {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            max-width: 1100px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            display: inline-grid;
+            place-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            font-weight: 800;
+        }
+
+        .brand-text {
+            letter-spacing: .2px;
+        }
+
+        .nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            background: var(--card);
+            text-decoration: none;
+        }
+
+        /* Footer Styles */
+        .site-footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            background: var(--bg-alt);
+            color: var(--muted);
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .site-footer .container {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Card media styles */
+        .card-media {
+            background: linear-gradient(135deg, #d5dae4, #767779);
+            height: 150px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-body h5, .card-body h6 {
+            margin: 0 0 8px 0;
+            color: var(--text);
+        }
+
+        .card-body p {
+            color: var(--muted);
+            margin: 0 0 12px 0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .wireframe-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .page-card {
+                padding: 20px;
+            }
+
+            .cta-row {
+                flex-direction: column;
+            }
+
+            .nav {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header (matching actual portfolio) -->
+    <header class="site-header">
+        <div class="container d-flex justify-content-between align-items-center py-3">
+            <a href="#" class="brand text-decoration-none fw-bold" aria-label="Arjay Austria home">
+                <span class="brand-mark me-2" aria-hidden="true">AA</span>
+                <span class="brand-text">Arjay Austria</span>
+            </a>
+
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Portfolio Website Wireframe</h1>
+            <p>Visual Layout - Arjay Austria | Front-End Developer & Web Designer</p>
+        </div>
+
+        <div class="wireframe-grid">
+            <!-- Home Page -->
+            <div class="page-card">
+                <div class="page-header">🏠 Home Page (index.php)</div>
+                
+                <div class="component hero">
+                    <h3>Hero Section</h3>
+                    <p class="eyebrow">Front-End Developer & Web Designer</p>
+                    <h4>Hi, I'm <span class="accent">Arjay Austria</span>.</h4>
+                    <p class="lead">I build clean, accessible, responsive interfaces. Based in Novaliches, Quezon City, Philippines.</p>
+                    <div class="grid-2">
+                        <div>Introduction Text Area</div>
+                        <div class="placeholder">Profile Image</div>
+                    </div>
+                    <div class="cta-row">
+                        <div class="btn primary">View Projects</div>
+                        <div class="btn ghost">Contact Me</div>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>About Preview</h4>
+                    <p>Brief professional description with modern HTML, CSS, and JavaScript expertise</p>
+                    <div class="chips">
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">JavaScript</span>
+                        <span class="chip">Responsive Design</span>
+                        <span class="chip">UI Components</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>Projects Grid</h4>
+                    <div class="grid-3">
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <h5>Prefect Management System</h5>
+                            <p>PHP, MySQL, Bootstrap</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <h5>Clinic Management</h5>
+                            <p>QR Code Integration</p>
+                        </div>
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <h5>Portfolio Template</h5>
+                            <p>HTML, CSS, JS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>Contact Form</h4>
+                    <div class="form-row">
+                        <div class="form-input">Name Input</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-input">Email Input</div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-input">Message Textarea</div>
+                    </div>
+                    <div class="btn primary">Send Message</div>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div class="page-card">
+                <div class="page-header">👤 About Page (about.php)</div>
+                
+                <div class="grid-2">
+                    <div class="component">
+                        <h4>Profile Section</h4>
+                        <div class="placeholder" style="height: 200px;">Large Profile Photo</div>
+                        <p>Professional headshot and background</p>
+                        <div class="grid-3">
+                            <div class="card">Work Sample</div>
+                            <div class="card">Work Sample</div>
+                            <div class="card">Work Sample</div>
+                        </div>
+                    </div>
+
+                    <div class="component">
+                        <h4>About Content</h4>
+                        <p>Detailed professional background with specialization in modern web technologies and frameworks</p>
+                        <div class="chips">
+                            <span class="chip">Vue.js</span>
+                            <span class="chip">Laravel</span>
+                            <span class="chip">Bootstrap</span>
+                            <span class="chip">CodeIgniter</span>
+                            <span class="chip">UI/UX</span>
+                        </div>
+                        <div class="btn primary">Connect With Me</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div class="page-card">
+                <div class="page-header">💼 Projects Page (projects.php)</div>
+                
+                <div class="component">
+                    <h4>Technical Projects</h4>
+                    <div class="grid-3">
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <div class="card-body">
+                                <h5>Prefect Management System</h5>
+                                <p>Web app for tracking student infractions with JWT authentication</p>
+                                <div class="card-actions">
+                                    <div class="btn small">Live Demo</div>
+                                    <div class="btn small ghost">Source Code</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <div class="card-body">
+                                <h5>Clinic Management System</h5>
+                                <p>QR code integration for healthcare workflow optimization</p>
+                                <div class="card-actions">
+                                    <div class="btn small">Live Demo</div>
+                                    <div class="btn small ghost">Source Code</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <div class="card-body">
+                                <h5>Responsive Portfolio</h5>
+                                <p>Lightweight, semantic template with smooth animations</p>
+                                <div class="card-actions">
+                                    <div class="btn small">Live Demo</div>
+                                    <div class="btn small ghost">Source Code</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>Creative Fields</h4>
+                    <div class="grid-3">
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <div class="card-body">
+                                <h5>Charcoal Art</h5>
+                                <p>Depth, contrast, and emotional expression through charcoal</p>
+                                <div class="card-actions">
+                                    <div class="btn small">View Gallery</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <div class="card-body">
+                                <h5>Acrylic Painting</h5>
+                                <p>Vibrant colors and layered textures in acrylic medium</p>
+                                <div class="card-actions">
+                                    <div class="btn small">View Gallery</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-media"></div>
+                            <div class="card-body">
+                                <h5>Photography</h5>
+                                <p>Composition, lighting, and visual storytelling</p>
+                                <div class="card-actions">
+                                    <div class="btn small">View Portfolio</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Design System -->
+            <div class="page-card">
+                <div class="page-header">🎨 Design System</div>
+                
+                <div class="component">
+                    <h4>Navigation Structure</h4>
+                    <div class="grid-2">
+                        <div class="btn primary">Home</div>
+                        <div class="btn ghost">About</div>
+                        <div class="btn ghost">Skills</div>
+                        <div class="btn ghost">Projects</div>
+                        <div class="btn ghost">Contact</div>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>Color Palette</h4>
+                    <div>
+                        <span class="color-swatch swatch-primary"></span> Primary (#60a5fa)
+                        <span class="color-swatch swatch-secondary"></span> Secondary (#111319)
+                        <span class="color-swatch swatch-accent"></span> Accent (#e74c3c)
+                        <span class="color-swatch swatch-light"></span> Muted (#a1a1aa)
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>UI Components</h4>
+                    <div class="btn primary">Primary Button</div>
+                    <div class="btn ghost">Ghost Button</div>
+                    <div class="btn small">Small Button</div>
+                    <div class="chip">Skill Chip</div>
+                    <div class="card" style="max-width: 200px;">
+                        <div class="card-media" style="height: 100px;"></div>
+                        <div class="card-body">
+                            <h6>Project Card</h6>
+                            <p>Card description</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <h4>📋 Site Architecture</h4>
+                    <p>• Single-page layout with smooth scrolling</p>
+                    <p>• Modular component-based design</p>
+                    <p>• Responsive grid system</p>
+                    <p>• Dark theme with accent colors</p>
+                    <p>• Bootstrap integration for navigation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (matching actual portfolio) -->
+    <footer class="site-footer">
+        <div class="container text-center">
+            <p>&copy; 2024 Arjay Austria. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
